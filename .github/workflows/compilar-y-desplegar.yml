@@ -6,12 +6,13 @@ on:
     branches:
       - main
     paths:
-      - 'BibliotecaAPI/**'
-      - 'BibliotecaAPITest/**'
+      - 'BibliotecaApi/**'
+      - 'BibliotecaApiTest/**'
+      - 'global.json'
       - '.github/workflows/compilar-y-desplegar.yml'
 
 env:
-  VERSION-DOTNET: '9'
+  VERSION-DOTNET: '9.0.x'
 
 jobs:
   build:
@@ -24,6 +25,8 @@ jobs:
 
       - name: Instalar .NET
         uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: ${{ env.VERSION-DOTNET }}
 
       - name: Obteniendo las dependencias
         run: dotnet restore
@@ -32,6 +35,4 @@ jobs:
         run: dotnet build --no-restore
 
       - name: Realizar pruebas
-        run: dotnet-test --no-build
-          
-        
+        run: dotnet test --no-build

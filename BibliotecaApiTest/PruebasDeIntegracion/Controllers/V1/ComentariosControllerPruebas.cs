@@ -68,6 +68,7 @@ namespace BibliotecaApiTest.PruebasDeIntegracion.Controllers.V1
             var factory = ConstruirWebApplicationFactory(nombreBD, ignorarSeguridad: false);
 
             var emailCreadorComentario = "creador-comentario@hotmail.com";
+            await CrearUsuario(nombreBD, factory, [], emailCreadorComentario);
 
             var context = ConstruirContext(nombreBD);
             var usuarioCreadorComentario = await context.Users.FirstAsync();
