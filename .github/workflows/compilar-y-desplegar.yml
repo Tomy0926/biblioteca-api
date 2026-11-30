@@ -25,9 +25,6 @@ jobs:
       - name: Instalar .NET
         uses: actions/setup-dotnet@v6.1.0
 
-        with:
-          dotnet-version: ${{ env.VERSION-DOTNET }}
-
       - name: Obteniendo las dependencias
         run: dotnet restore
 
